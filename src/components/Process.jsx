@@ -1,3 +1,4 @@
+import Reveal from './Reveal'
 import SectionHeader from './SectionHeader'
 
 const steps = [
@@ -10,26 +11,25 @@ const steps = [
 
 function Process() {
   return (
-    <section className="section-shell border-y border-white/[0.05] bg-[#080b10]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <SectionHeader
-          eyebrow="Cómo trabajamos"
-          title="De una idea a una solución real"
-          description="Un proceso claro para convertir necesidades concretas en herramientas que simplifican el trabajo diario."
-          align="center"
-        />
+    <section id="proceso" className="section-shell on-dark bg-ink text-paper">
+      <div className="wrap">
+        <Reveal>
+          <SectionHeader
+            dark
+            eyebrow="Cómo trabajamos"
+            title="De una idea a una solución real"
+            description="Un proceso claro para convertir necesidades concretas en herramientas que simplifican el trabajo diario."
+          />
+        </Reveal>
 
-        <ol className="process-line relative mx-auto mt-14 grid max-w-6xl gap-0 md:mt-20 md:grid-cols-5">
-          {steps.map(([number, title, description]) => (
-            <li key={number} className="process-step relative grid grid-cols-[44px_1fr] gap-4 pb-9 last:pb-0 md:block md:px-3 md:pb-0 md:text-center">
-              <div className="process-dot relative z-10 grid size-11 place-items-center rounded-full border border-blue-400/25 bg-[#0b111c] text-[10px] font-bold tracking-wider text-blue-400 shadow-[0_0_0_6px_#080b10] md:mx-auto">
-                {number}
-              </div>
-              <div className="pt-1.5 md:pt-0">
-                <h3 className="md:mt-7 text-sm font-semibold text-white">{title}</h3>
-                <p className="mt-2.5 text-xs leading-5 text-slate-500 md:px-1">{description}</p>
-              </div>
-            </li>
+        <ol className="mt-14 grid gap-10 md:mt-20 md:grid-cols-5 md:gap-6">
+          {steps.map(([number, title, description], index) => (
+            <Reveal as="li" key={number} delay={index * 90} className="relative pt-5">
+              <span className="step-line" aria-hidden="true" />
+              <span className="font-mono text-sm font-medium text-[#ffb59f]">{number}</span>
+              <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em]">{title}</h3>
+              <p className="mt-3 text-[15px] leading-6 text-slate-300">{description}</p>
+            </Reveal>
           ))}
         </ol>
       </div>

@@ -1,15 +1,14 @@
+import Motion from "./components/Motion"
 import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
-import TrustBar from "./components/TrustBar"
+import Marquee from "./components/Marquee"
+import ScrollProgress from "./components/ScrollProgress"
 import Services from "./components/Services"
-import Problems from "./components/Problems"
-import Solutions from "./components/Solutions"
 import Process from "./components/Process"
 import Projects from "./components/Projects"
 import Technologies from "./components/Technologies"
-import WhyUs from "./components/WhyUs"
 import About from "./components/About"
-import MainCta from "./components/MainCta"
+import CtaBand from "./components/CtaBand"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import WhatsAppButton from "./components/WhatsAppButton"
@@ -24,14 +23,16 @@ function App() {
   if (legalRoutes[path]) return <><LegalPage type={legalRoutes[path]} /><CookieBanner /><CookieSettings /></>
   if (path !== "/") return <NotFound />
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-white">
+    <Motion className="min-h-screen overflow-x-hidden bg-paper text-ink">
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <ScrollProgress />
       <Navbar />
-      <main><Hero /><TrustBar /><Services /><Problems /><Solutions /><Process /><Projects /><Technologies /><WhyUs /><About /><MainCta /><Contact /></main>
+      <main id="contenido"><Hero /><Marquee /><Services /><Process /><Projects /><Technologies /><About /><CtaBand /><Contact /></main>
       <Footer />
       <WhatsAppButton />
       <CookieBanner />
       <CookieSettings />
-    </div>
+    </Motion>
   )
 }
 export default App

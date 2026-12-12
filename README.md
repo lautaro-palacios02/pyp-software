@@ -46,6 +46,13 @@ Configurá estas variables sólo en el Web Service o en tu entorno local:
 
 Nunca uses una variable `VITE_*` para secretos. Las instrucciones de despliegue están en `docs/RENDER_CONTACT_API.md`.
 
+## Estructura del front-end
+
+- `src/index.css`: tokens de diseño (paleta, fuentes), botones, animaciones y `prefers-reduced-motion`.
+- `src/components/`: una sección por archivo (`Hero`, `Services`, `Process`, `Projects`, `Technologies`, `About`, `Contact`), más `Navbar`, `Footer` y `Reveal` (aparición al scroll).
+- `src/components/HeroCanvas.jsx` y `CodeWindow.jsx`: fondo de puntos reactivo al mouse y código que se escribe.
+- `src/data/`: contenido de servicios y proyectos. Lo pendiente está marcado como `[COMPLETAR]`.
+
 ## Identidad visual
 
 La marca temporal se encuentra en `src/components/Brand.jsx` y el favicon en `public/favicon.svg`. Ambos pueden reemplazarse cuando esté disponible el logo oficial.

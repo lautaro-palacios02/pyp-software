@@ -34,21 +34,21 @@ const footerColumns = [
 function Footer() {
   const { openSettings } = useConsent()
   return (
-    <footer className="border-t border-white/[0.07] bg-[#05070a]">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pt-16 lg:px-10">
+    <footer className="on-dark border-t border-white/10 bg-ink">
+      <div className="wrap pb-8 pt-14 sm:pt-16">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.7fr_0.9fr]">
           <div>
             <Brand />
-            <p className="mt-5 max-w-xs text-sm leading-6 text-slate-500">Software diseñado para hacer crecer empresas.</p>
+            <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">Software diseñado para hacer crecer empresas.</p>
           </div>
 
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">{column.title}</h2>
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-200">{column.title}</h2>
               <ul className="mt-5 space-y-3">
                 {column.links.map(([label, href]) => (
                   <li key={label}>
-                    <a href={href} className="rounded-sm text-xs text-slate-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{label}</a>
+                    <a href={href} className="rounded-sm text-xs text-slate-400 transition-colors hover:text-white">{label}</a>
                   </li>
                 ))}
               </ul>
@@ -56,7 +56,7 @@ function Footer() {
           ))}
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">Contacto</h2>
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-200">Contacto</h2>
             <ul className="mt-5 space-y-3">
               {isPhoneConfigured && (
                 <li>

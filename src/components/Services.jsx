@@ -1,52 +1,37 @@
-import {
-  AppWindow,
-  Blocks,
-  CodeXml,
-  PanelsTopLeft,
-  RefreshCw,
-  Workflow,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { services } from '../data/services'
+import Reveal from './Reveal'
 import SectionHeader from './SectionHeader'
-
-const icons = {
-  code: CodeXml,
-  panels: PanelsTopLeft,
-  workflow: Workflow,
-  browser: AppWindow,
-  plug: Blocks,
-  refresh: RefreshCw,
-}
 
 function Services() {
   return (
-    <section id="servicios" className="section-shell scroll-mt-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <SectionHeader
-          eyebrow="Qué hacemos"
-          title="Soluciones digitales para tu empresa"
-          description="No adaptamos tu empresa al software. Desarrollamos software adaptado a tu empresa."
-        />
+    <section id="servicios" className="section-shell">
+      <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeader
+            eyebrow="Servicios"
+            title="Qué hacemos"
+            description="Desde un sistema completo hasta la automatización de una tarea: construimos lo que tu empresa necesita."
+          />
+          <a href="#contacto" className="btn btn-primary mt-8">
+            Pedir presupuesto
+          </a>
+        </Reveal>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = icons[service.icon]
-
-            return (
-              <article key={service.title} className="card group relative overflow-hidden p-6 sm:p-7">
-                <span className="absolute right-5 top-4 text-xs font-medium tracking-widest text-white/[0.07]">
-                  0{index + 1}
-                </span>
-                <div className="grid size-11 place-items-center rounded-xl border border-blue-400/15 bg-blue-500/[0.08] text-blue-400 transition-colors group-hover:border-blue-400/30 group-hover:bg-blue-500/[0.12]">
-                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 text-lg font-semibold tracking-tight text-white">{service.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-400">{service.description}</p>
-                <div className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-blue-500 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
-              </article>
-            )
-          })}
-        </div>
+        <ol className="border-t border-ink/15">
+          {services.map((service, index) => (
+            <Reveal as="li" key={service.title} delay={index * 40} className="border-b border-ink/15">
+              <div className="service-row relative isolate grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-2 py-7 sm:grid-cols-[3.5rem_15rem_1fr_auto]">
+                <span className="font-mono text-sm text-vermilion">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="service-title text-xl font-semibold tracking-[-0.015em] text-ink">{service.title}</h3>
+                <p className="col-span-2 col-start-2 text-[15px] leading-6 text-ink/75 sm:col-span-1 sm:col-start-3">
+                  {service.description}
+                </p>
+                <ArrowUpRight size={20} className="arrow col-start-3 row-start-1 text-ink/50 sm:col-start-4" aria-hidden="true" />
+              </div>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   )
